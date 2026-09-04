@@ -1,0 +1,344 @@
+{
+ "generated": "MOCK \u2014 hand-written to the contract; pipeline/40_metrics.py replaces this",
+ "brunell": {
+  "per_clip": [
+   {
+    "clip": "skc-broadcast",
+    "minutes_observed": 0.13,
+    "distance_m": 26.4,
+    "v_max_ms": 7.4,
+    "v_p95_ms": 5.9,
+    "sprints": 1,
+    "accel_peak_ms2": 3.6,
+    "decel_peak_ms2": -4.1,
+    "accels_over_2": 2,
+    "decels_under_-2": 1,
+    "touches": 2,
+    "passes": 0,
+    "passes_completed": 0,
+    "shots": 1,
+    "why_null": {}
+   },
+   {
+    "clip": "tac-por",
+    "minutes_observed": null,
+    "distance_m": null,
+    "v_max_ms": null,
+    "v_p95_ms": null,
+    "sprints": null,
+    "accel_peak_ms2": null,
+    "decel_peak_ms2": null,
+    "accels_over_2": null,
+    "decels_under_-2": null,
+    "touches": null,
+    "passes": null,
+    "passes_completed": null,
+    "shots": null,
+    "why_null": {
+     "minutes_observed": "window not built in the mock store \u2014 the pipeline is still running",
+     "distance_m": "window not built in the mock store \u2014 the pipeline is still running",
+     "v_max_ms": "window not built in the mock store \u2014 the pipeline is still running",
+     "v_p95_ms": "window not built in the mock store \u2014 the pipeline is still running",
+     "sprints": "window not built in the mock store \u2014 the pipeline is still running",
+     "accel_peak_ms2": "window not built in the mock store \u2014 the pipeline is still running",
+     "decel_peak_ms2": "window not built in the mock store \u2014 the pipeline is still running",
+     "accels_over_2": "window not built in the mock store \u2014 the pipeline is still running",
+     "decels_under_-2": "window not built in the mock store \u2014 the pipeline is still running",
+     "touches": "window not built in the mock store \u2014 the pipeline is still running",
+     "passes": "window not built in the mock store \u2014 the pipeline is still running",
+     "passes_completed": "window not built in the mock store \u2014 the pipeline is still running",
+     "shots": "window not built in the mock store \u2014 the pipeline is still running"
+    }
+   }
+  ],
+  "aggregate": {
+   "minutes_observed": 0.13,
+   "distance_m": 26.4,
+   "v_max_ms": 7.4,
+   "v_p95_ms": 5.9,
+   "sprints": 1,
+   "accel_peak_ms2": 3.6,
+   "decel_peak_ms2": -4.1,
+   "accels_over_2": 2,
+   "decels_under_-2": 1,
+   "touches": 2,
+   "passes": 0,
+   "passes_completed": 0,
+   "shots": 1,
+   "why_null": {
+    "tac-por": "second mock clip contributes nothing \u2014 its window is not built"
+   }
+  }
+ },
+ "teammates": [
+  {
+   "id": 11,
+   "team": "SEA",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 26.9,
+   "v_max_ms": 7.9,
+   "v_p95_ms": 6.3,
+   "sprints": 2,
+   "accel_peak_ms2": 3.9,
+   "decel_peak_ms2": -4.2,
+   "accels_over_2": 3,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 9,
+   "team": "SEA",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 23.1,
+   "v_max_ms": 6.8,
+   "v_p95_ms": 5.5,
+   "sprints": 1,
+   "accel_peak_ms2": 3.2,
+   "decel_peak_ms2": -3.5,
+   "accels_over_2": 2,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 10,
+   "team": "SEA",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 21.1,
+   "v_max_ms": 6.2,
+   "v_p95_ms": 5.0,
+   "sprints": 1,
+   "accel_peak_ms2": 3.0,
+   "decel_peak_ms2": -3.3,
+   "accels_over_2": 2,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 7,
+   "team": "SEA",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 20.4,
+   "v_max_ms": 6.0,
+   "v_p95_ms": 4.8,
+   "sprints": 0,
+   "accel_peak_ms2": 2.8,
+   "decel_peak_ms2": -3.1,
+   "accels_over_2": 1,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 8,
+   "team": "SEA",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 19.7,
+   "v_max_ms": 5.8,
+   "v_p95_ms": 4.7,
+   "sprints": 0,
+   "accel_peak_ms2": 2.7,
+   "decel_peak_ms2": -3.0,
+   "accels_over_2": 1,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 2,
+   "team": "SEA",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 21.8,
+   "v_max_ms": 6.4,
+   "v_p95_ms": 5.2,
+   "sprints": 1,
+   "accel_peak_ms2": 3.1,
+   "decel_peak_ms2": -3.4,
+   "accels_over_2": 2,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 6,
+   "team": "SEA",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 18.7,
+   "v_max_ms": 5.5,
+   "v_p95_ms": 4.4,
+   "sprints": 0,
+   "accel_peak_ms2": 2.5,
+   "decel_peak_ms2": -2.8,
+   "accels_over_2": 1,
+   "decels_under_-2": 1
+  }
+ ],
+ "opponents": [
+  {
+   "id": 7,
+   "team": "SKC",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 25.8,
+   "v_max_ms": 7.6,
+   "v_p95_ms": 6.1,
+   "sprints": 2,
+   "accel_peak_ms2": 3.7,
+   "decel_peak_ms2": -4.0,
+   "accels_over_2": 3,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 2,
+   "team": "SKC",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 23.8,
+   "v_max_ms": 7.0,
+   "v_p95_ms": 5.6,
+   "sprints": 1,
+   "accel_peak_ms2": 3.4,
+   "decel_peak_ms2": -3.7,
+   "accels_over_2": 2,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 5,
+   "team": "SKC",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 20.7,
+   "v_max_ms": 6.1,
+   "v_p95_ms": 4.9,
+   "sprints": 1,
+   "accel_peak_ms2": 3.0,
+   "decel_peak_ms2": -3.3,
+   "accels_over_2": 2,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 4,
+   "team": "SKC",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 20.1,
+   "v_max_ms": 5.9,
+   "v_p95_ms": 4.7,
+   "sprints": 0,
+   "accel_peak_ms2": 2.8,
+   "decel_peak_ms2": -3.1,
+   "accels_over_2": 1,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 3,
+   "team": "SKC",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 19.4,
+   "v_max_ms": 5.7,
+   "v_p95_ms": 4.6,
+   "sprints": 0,
+   "accel_peak_ms2": 2.7,
+   "decel_peak_ms2": -3.0,
+   "accels_over_2": 1,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 6,
+   "team": "SKC",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 21.4,
+   "v_max_ms": 6.3,
+   "v_p95_ms": 5.1,
+   "sprints": 1,
+   "accel_peak_ms2": 3.1,
+   "decel_peak_ms2": -3.4,
+   "accels_over_2": 2,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 8,
+   "team": "SKC",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 19.0,
+   "v_max_ms": 5.6,
+   "v_p95_ms": 4.5,
+   "sprints": 0,
+   "accel_peak_ms2": 2.6,
+   "decel_peak_ms2": -2.9,
+   "accels_over_2": 1,
+   "decels_under_-2": 1
+  },
+  {
+   "id": 10,
+   "team": "SKC",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 20.4,
+   "v_max_ms": 6.0,
+   "v_p95_ms": 4.8,
+   "sprints": 0,
+   "accel_peak_ms2": 2.9,
+   "decel_peak_ms2": -3.2,
+   "accels_over_2": 1,
+   "decels_under_-2": 1
+  },
+  {
+   "id": -2,
+   "team": "SKC",
+   "clip": "skc-broadcast",
+   "minutes_observed": 0.13,
+   "distance_m": 17.7,
+   "v_max_ms": 5.2,
+   "v_p95_ms": 4.2,
+   "sprints": 0,
+   "accel_peak_ms2": 2.4,
+   "decel_peak_ms2": -2.7,
+   "accels_over_2": 1,
+   "decels_under_-2": 1
+  }
+ ],
+ "percentiles": {
+  "v_max": 0.92,
+  "accel_peak": 0.88,
+  "decel_peak": 0.84,
+  "sprint_rate": 0.74,
+  "distance_rate": 0.61
+ },
+ "kicks": [
+  {
+   "clip": "skc-broadcast",
+   "kick_idx": 0,
+   "kind": "pass",
+   "ball_speed_ms": 13.0,
+   "xg_geodesic": null,
+   "chosen_vs_ideal_deg": 45.1,
+   "ideal": {
+    "dir": [
+     0.224,
+     -0.925,
+     0.308
+    ],
+    "value": 0.133
+   },
+   "sphere_ctx": "windows/skc-broadcast.json#kicks[0]"
+  },
+  {
+   "clip": "skc-broadcast",
+   "kick_idx": 1,
+   "kind": "shot",
+   "ball_speed_ms": 24.0,
+   "xg_geodesic": 0.31,
+   "chosen_vs_ideal_deg": 31.7,
+   "ideal": {
+    "dir": [
+     0.809,
+     -0.5,
+     -0.309
+    ],
+    "value": 0.96
+   },
+   "sphere_ctx": "windows/skc-broadcast.json#kicks[1]"
+  }
+ ]
+}

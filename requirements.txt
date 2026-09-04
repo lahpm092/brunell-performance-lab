@@ -1,0 +1,15 @@
+# Only the offline PIPELINE (pipeline/s*.py) needs these. The web lab
+# (lab/server.py), the dossier builder (deliverable/make_dossier.py) and the
+# tests (node tests/selftest.mjs) need nothing beyond Python 3 stdlib + Node.
+#
+# The original run used Python 3.12 on Apple Silicon (MPS + MLX). On other
+# hardware drop the mlx lines and use the CUDA/CPU builds of torch.
+numpy
+opencv-python
+scipy
+pillow
+easyocr          # s04 jersey-number OCR
+torch            # s02 detector, s07 SAM 3 masks, s08 SAM 3D Body
+torchvision
+mlx              # s09 ball tracking with SAM 3.1 (Apple Silicon only)
+mlx-vlm

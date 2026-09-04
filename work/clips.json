@@ -1,0 +1,72 @@
+{
+  "player": {
+    "name": "Snyder Brunell",
+    "shirt": "37",
+    "position": "MF",
+    "height_m": 1.78,
+    "dob": "2007-03-27",
+    "teams": {
+      "SEA": "Seattle Sounders FC (MLS)",
+      "TAC": "Tacoma Defiance (MLS NEXT Pro)"
+    },
+    "sources": [
+      "https://en.wikipedia.org/wiki/Snyder_Brunell",
+      "https://www.soundersfc.com/players/snyder-brunell/"
+    ]
+  },
+  "clips": [
+    {
+      "id": "skc-app",
+      "file": "videos/VIDEO-2026-08-22-11-10-52.mp4",
+      "fps": 30.0, "n_frames": 453, "duration_s": 15.13, "wh": [1024, 576],
+      "capture": "phone recording of Sounders-app highlight playing on a monitor; app chrome + bezel visible; zooms to celebration close-up at end",
+      "match": "Seattle Sounders 5-2 Sporting Kansas City, Lumen Field, 2025-08 (MLS)",
+      "moment": "Brunell goal 61' (made it 4-2; scoreboard shows 3-2 pre-goal). Minoungou drove to the left end line, cutback, Brunell held his run, one-timed LEFT-FOOTED near-post finish",
+      "brunell": {"team_kit": "green (Sounders home)", "role": "scorer", "id_basis": "app caption 'Gol: S. Brunell vs. SKC, 61'' + recap description + celebration close-up"},
+      "kits": {"SEA": "mint green", "SKC": "navy", "SEA_GK": "pink", "referee": "yellow"},
+      "recap": "https://www.soundersfc.com/news/recap-sounders-over-power-sporting-kansas-city-in-5-2-win-at-lumen-field"
+    },
+    {
+      "id": "galaxy-debut",
+      "file": "videos/VIDEO-2026-08-22-11-10-55.mp4",
+      "fps": 31.58, "n_frames": 423, "duration_s": 14.13, "wh": [1024, 576],
+      "capture": "screen-recorded broadcast, near-fullscreen, black bars",
+      "match": "LA Galaxy 0-4 Seattle Sounders, Dignity Health Sports Park, 2025-08-10 (MLS) - Brunell MLS debut (on 73', scored 85')",
+      "moment": "84:12-84:26 at 0-3: Seattle attack right before Brunell's 85' debut goal",
+      "brunell": {"team_kit": "navy (Sounders away)", "role": "attacker on pitch (subbed on 73')", "id_basis": "jersey 37 OCR needed"},
+      "kits": {"LA": "white", "SEA": "navy", "referee": "yellow"},
+      "recap": "https://www.soundersfc.com/news/snyder-brunell-caps-dominant-win-with-debut-goal-as-sounders-development-machine-keeps-on-rolling"
+    },
+    {
+      "id": "skc-broadcast",
+      "file": "videos/VIDEO-2026-08-22-11-10-57.mp4",
+      "fps": 30.0, "n_frames": 475, "duration_s": 15.83, "wh": [1024, 576],
+      "capture": "phone recording of same Sounders-app video, video area near-fullscreen",
+      "match": "same match as skc-app",
+      "moment": "same goal, fuller buildup: midfield progression t=0-8s, box entry t=9-11s, shot ~t=10.5-11.5s, goal, pyro t=13s+",
+      "brunell": {"team_kit": "green (Sounders home)", "role": "scorer", "id_basis": "same as skc-app; scorer = green player one-timing Minoungou cutback near post"},
+      "kits": {"SEA": "mint green", "SKC": "navy", "SEA_GK": "pink", "referee": "yellow"}
+    },
+    {
+      "id": "tac-vcfc",
+      "file": "videos/VIDEO-2026-08-22-11-12-39.mp4",
+      "fps": 31.58, "n_frames": 5575, "duration_s": 185.85, "wh": [1024, 576],
+      "capture": "phone recording of a scrubbed YouTube replay on a monitor; player UI appears intermittently; game clock jumps",
+      "match": "Tacoma Defiance vs Ventura County FC (MLS NEXT Pro), scoreboard TAC 2|2 VCFC, date unverified",
+      "moment": "multiple open-play sequences incl. box attacks, second half",
+      "brunell": {"team_kit": "dark navy (Tacoma home)", "role": "midfielder", "id_basis": "jersey 37 OCR needed"},
+      "kits": {"TAC": "dark navy", "VCFC": "white", "referee": "red/orange"}
+    },
+    {
+      "id": "tac-por",
+      "file": "videos/VIDEO-2026-08-22-11-13-04.mp4",
+      "fps": 31.58, "n_frames": 4003, "duration_s": 133.44, "wh": [1024, 576],
+      "capture": "phone recording of a scrubbed replay; game clock 74:47 -> ~89:00 with jumps",
+      "match": "Tacoma Defiance vs Portland Timbers2 (MLS NEXT Pro), scoreboard TAC 1|0 POR, date unverified",
+      "moment": "Brunell SUBBED ON ~74:57 for #80 C. Aquino (caption '80 C. Aquino / 37 S. Brunell' ~t=11s); on pitch for rest of clip",
+      "brunell": {"team_kit": "gold/yellow (Tacoma alternate)", "role": "midfielder from 75'", "id_basis": "substitution caption + jersey 37 OCR"},
+      "kits": {"TAC": "gold", "POR": "dark green/black", "referee": "red"}
+    }
+  ],
+  "identity_policy": "Fight Lab rule: identity authority = jersey-number OCR (37) + kit-color gate + event anchors (goal captions, sub caption, recap descriptions). Face used only as manual verification on the celebration close-up. A frame without positive identity is absent, not guessed."
+}

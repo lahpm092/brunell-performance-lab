@@ -1,0 +1,17 @@
+#!/bin/sh
+# brunell performance lab — ./blab [serve|open]
+cd "$(dirname "$0")" || exit 1
+cmd="${1:-serve}"
+case "$cmd" in
+  serve)
+    shift 2>/dev/null
+    exec python3 lab/server.py "$@"
+    ;;
+  open)
+    open "http://127.0.0.1:8341/"
+    ;;
+  *)
+    echo "usage: ./blab [serve|open]" >&2
+    exit 2
+    ;;
+esac

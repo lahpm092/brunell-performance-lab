@@ -1,0 +1,28 @@
+[
+ {
+  "name": "brunell-skc-goal",
+  "label": "The goal run + finish \u00b7 SAM 3D Body",
+  "clip": "skc-broadcast",
+  "file": "skel3d/brunell-skc-goal.json",
+  "n": 144,
+  "fps": 30.0,
+  "seconds": 4.8,
+  "kept": 129,
+  "ground_inlier_frac": 0.45,
+  "shirt": "37",
+  "player": "Snyder Brunell"
+ },
+ {
+  "name": "brunell-celebration",
+  "label": "The celebration close-up \u00b7 SAM 3D Body",
+  "clip": "skc-app",
+  "file": "skel3d/brunell-celebration.json",
+  "n": 37,
+  "fps": 30.0,
+  "seconds": 1.2,
+  "kept": 37,
+  "ground_inlier_frac": 0.73,
+  "shirt": "37",
+  "player": "Snyder Brunell"
+ }
+]

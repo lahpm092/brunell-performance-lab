@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>sphere still</title>
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.js" } }</script>
+<style>html,body{margin:0;background:#14100A}#m{width:1400px;height:900px}</style>
+<div id="m"></div>
+<script type="module">
+import * as THREE from "three";
+import { createPitch, toWorld } from "/src/kernel/pitch.js";
+import { makePiece } from "/src/kernel/pieces.js";
+import { icosphere } from "/src/geodesic/icosphere.js";
+import { kickField } from "/src/geodesic/kickfield.js";
+import { createKickSphere } from "/src/spherevis/spherevis.js";
+import { BALL, traceFlight } from "/src/kernel/aiming.js";
+import { T } from "/src/theme.js";
+
+const win = await (await fetch("/store/windows/skc-broadcast.json")).json();
+const kick = win.kicks[1];
+const fr = win.frames[kick.frame];
+const kicker = fr.players.find((p) => p.id === kick.kicker);
+const RUN = { o: { vmax: 7.5, accel: 4.5, reach: 0.9, up: 2.3 },
+              g: { vmax: 6.5, accel: 5.0, reach: 1.4, up: 2.4 } };
+const players = fr.players.filter((p) => p !== kicker).map((p) => {
+  const r = p.gk ? RUN.g : RUN.o;
+  return { id: p.id, team: p.team, p: p.p, v: p.v || [0, 0], vmax: r.vmax,
+           accel: r.accel, reach: r.reach, up: r.up, gk: !!p.gk };
+});
+const from = kicker.p;
+const ctx = { from, players, kickerTeam: kicker.team, speed: kick.speedEst,
+              goal: win.attack.goal, mode: "shot" };
+const field = kickField(icosphere(3), ctx);
+
+const mount = document.getElementById("m");
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(1400, 900);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+mount.append(renderer.domElement);
+const scene = new THREE.Scene();
+createPitch(scene, {});
+for (const p of fr.players) {
+  const isB = p.id === 37;
+  const piece = makePiece(p.gk ? "king" : isB ? "knight" : "pawn",
+    { color: isB ? "#FFB454" : p.team === "A" ? "#EFE6D2" : "#7C8B96",
+      side: p.team === "A" ? "a" : "b", label: isB ? "37" : "" });
+  piece.position.set(p.p[0], 0, p.p[1]);
+  if (isB) piece.setHighlight(true);
+  scene.add(piece);
+}
+const vis = createKickSphere({ radius: 2.6, subdiv: 3 });
+vis.group.position.set(from[0], 1.0, from[1]);
+vis.update(field, { facing: [0.9, -0.3, 0], level: 0.7 });
+scene.add(vis.group);
+// ideal flight (sienna dashed look-alike: solid thin here) + taken geometry
+const wpts = [];
+const v0 = field.best.dir.map((c) => c * ctx.speed);
+traceFlight([from[0], from[1], BALL.radius], v0, 0, { dt: 0.02, maxT: 1.2,
+  onStep: (p) => { wpts.push(toWorld([p[0], p[1]], p[2]).clone());
+                   return p[0] < 106.5; } });
+const g1 = new THREE.BufferGeometry().setFromPoints(wpts);
+scene.add(new THREE.Line(g1, new THREE.LineDashedMaterial({ color: T.sienna2 ?? "#C25E32", transparent: true, opacity: 0.95 })));
+const taken = [];
+for (let s = 0; s <= 1; s += 0.05) {
+  taken.push(toWorld([from[0] + s * (105 - from[0]), from[1] + s * (37.2 - from[1])], 0.11 + s * 0.8).clone());
+}
+const g2 = new THREE.BufferGeometry().setFromPoints(taken);
+scene.add(new THREE.Line(g2, new THREE.LineBasicMaterial({ color: "#FFB454", transparent: true, opacity: 0.95 })));
+
+const camera = new THREE.PerspectiveCamera(42, 1400 / 900, 0.1, 500);
+camera.position.set(from[0] - 13.5, 5.4, from[1] - 7.5);
+camera.lookAt(new THREE.Vector3(103.0, 1.4, 35.0));
+renderer.render(scene, camera);
+window.__done = true;
+</script>

@@ -1,0 +1,49 @@
+{
+ "skc-broadcast": {
+  "attack": {
+   "team": "A",
+   "goal": {
+    "x": 105,
+    "y": 34,
+    "halfWidth": 3.66,
+    "height": 2.44
+   }
+  },
+  "teams": {
+   "A": {
+    "name": "Seattle Sounders",
+    "kit": "#5D9741"
+   },
+   "B": {
+    "name": "Sporting KC",
+    "kit": "#1D2D5C"
+   }
+  },
+  "kicks": [
+   {
+    "frame": 288,
+    "kicker": -33,
+    "kind": "pass",
+    "receiverId": 37,
+    "speedEst": 13.8,
+    "outcome": "completed",
+    "label": "Minoungou end-line cutback to Brunell"
+   },
+   {
+    "frame": 314,
+    "kicker": 37,
+    "kind": "shot",
+    "speedEst": 24.5,
+    "receiverId": null,
+    "outcome": "goal",
+    "label": "one-timed left-foot near-post finish (61', 4-2)"
+   }
+  ],
+  "notes": [
+   "match: Seattle Sounders 5-2 Sporting KC (MLS, Aug 2025), Lumen Field",
+   "moment: Brunell goal at 61' - Minoungou drove to the left end line and cut back; Brunell held his run and one-timed it near post",
+   "shot speed derived from goal-crossing geometry (9.1 m in ~0.37 s)",
+   "cutback speed measured from SAM 3.1 ball track (13.8 m/s); shot speed derived from goal-crossing geometry (ball motion-blurred beyond detection at strike)"
+  ]
+ }
+}

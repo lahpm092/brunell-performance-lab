@@ -1,0 +1,47 @@
+[
+ {
+  "t": "0'07\"5",
+  "label": "Minoungou receives wide",
+  "shot": {
+   "v": 0.01005441767133437,
+   "n": 12
+  },
+  "pass37": {
+   "v": 0,
+   "n": 22
+  }
+ },
+ {
+  "t": "0'08\"8",
+  "label": "he drives at the box",
+  "shot": {
+   "v": 0.015108855811438955,
+   "n": 22
+  },
+  "pass37": {
+   "v": 0,
+   "n": 22
+  }
+ },
+ {
+  "t": "0'09\"5",
+  "label": "at the end line, cutback on",
+  "shot": {
+   "v": 0.11289551884356923,
+   "n": 19
+  },
+  "pass37": {
+   "v": 0.9812124301231893,
+   "n": 19
+  }
+ },
+ {
+  "t": "0'10\"3",
+  "label": "Brunell receives, first touch",
+  "shot": {
+   "v": 0.9989865123416527,
+   "n": 16
+  },
+  "pass37": null
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "skc-broadcast": {
+  "f0": 0,
+  "f1": 475,
+  "stride": 2,
+  "brunell_track": 52
+ },
+ "skc-app": {
+  "f0": 0,
+  "f1": 453,
+  "stride": 2,
+  "brunell_track": 65
+ },
+ "tac-por": {
+  "f0": 364,
+  "f1": 680,
+  "stride": 2,
+  "brunell_track": null
+ },
+ "tac-vcfc": {
+  "f0": 2941,
+  "f1": 3261,
+  "stride": 2,
+  "brunell_track": null
+ },
+ "galaxy-debut": {
+  "f0": 0,
+  "f1": 423,
+  "stride": 2,
+  "brunell_track": null
+ }
+}

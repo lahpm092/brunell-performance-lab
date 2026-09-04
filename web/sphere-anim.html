@@ -1,0 +1,166 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>sim frames</title>
+<script type="importmap">{ "imports": { "three": "/vendor/three.module.js" } }</script>
+<style>html,body{margin:0;background:#14100A}#m{width:1024px;height:576px}</style>
+<div id="m"></div>
+<script type="module">
+import * as THREE from "three";
+import { createPitch, toWorld } from "/src/kernel/pitch.js";
+import { makePiece } from "/src/kernel/pieces.js";
+import { icosphere } from "/src/geodesic/icosphere.js";
+import { kickField } from "/src/geodesic/kickfield.js";
+import { createKickSphere } from "/src/spherevis/spherevis.js";
+import { BALL, traceFlight } from "/src/kernel/aiming.js";
+import { T } from "/src/theme.js";
+
+const win = await (await fetch("/store/windows/skc-broadcast.json")).json();
+const fps = 30.0;
+const frames = win.frames;
+const RUN = { o: { vmax: 7.5, accel: 4.5, reach: 0.9, up: 2.3 },
+              g: { vmax: 6.5, accel: 5.0, reach: 1.4, up: 2.4 } };
+
+const mount = document.getElementById("m");
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(1024, 576);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+mount.append(renderer.domElement);
+const scene = new THREE.Scene();
+createPitch(scene, {});
+const camera = new THREE.PerspectiveCamera(40, 1024 / 576, 0.1, 600);
+
+// pieces per persistent id
+const pieces = new Map();
+function pieceFor(p) {
+  let g = pieces.get(p.id);
+  if (!g) {
+    const isB = p.id === 37;
+    g = makePiece(p.gk ? "king" : isB ? "knight" : "pawn",
+      { color: isB ? "#FFB454" : p.team === "A" ? "#EFE6D2" : "#7C8B96",
+        side: p.team === "A" ? "a" : "b", label: isB ? "37" : "" });
+    if (isB) g.setHighlight(true);
+    scene.add(g);
+    pieces.set(p.id, g);
+  }
+  return g;
+}
+// the ball
+const ballG = new THREE.Group();
+const ballM = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 14),
+  new THREE.MeshStandardMaterial({ color: T.amber, emissive: T.amber2, emissiveIntensity: 0.6 }));
+ballG.add(ballM);
+scene.add(ballG);
+
+const SPH = icosphere(3);
+const vis = createKickSphere({ radius: 2.6, subdiv: 3 });
+vis.group.visible = false;
+scene.add(vis.group);
+
+// trajectory lines (built once per kick when shown)
+const trajGroup = new THREE.Group();
+scene.add(trajGroup);
+let trajFor = -1;
+
+function ctxFor(kick, fr) {
+  const kicker = fr.players.find((p) => p.id === kick.kicker);
+  if (!kicker) return null;
+  const players = fr.players.filter((p) => p !== kicker).map((p) => {
+    const r = p.gk ? RUN.g : RUN.o;
+    return { id: p.id, team: p.team, p: p.p, v: p.v || [0, 0], vmax: r.vmax,
+             accel: r.accel, reach: r.reach, up: r.up, gk: !!p.gk };
+  });
+  return { from: kicker.p, players, kickerTeam: kicker.team,
+           speed: kick.speedEst || 26, goal: win.attack.goal,
+           mode: kick.kind === "shot" ? "shot" : "pass",
+           receiverId: kick.kind === "pass" ? kick.receiverId : undefined,
+           kicker };
+}
+
+function buildTraj(kick, field, ctx) {
+  trajGroup.clear();
+  const wpts = [];
+  const v0 = field.best.dir.map((c) => c * ctx.speed);
+  traceFlight([ctx.from[0], ctx.from[1], BALL.radius], v0, 0, { dt: 0.02, maxT: 1.6,
+    onStep: (p) => { wpts.push(toWorld([p[0], p[1]], p[2]).clone()); return p[0] < 106.5; } });
+  const l1 = new THREE.Line(new THREE.BufferGeometry().setFromPoints(wpts),
+    new THREE.LineDashedMaterial({ color: T.sienna2 ?? "#C25E32", dashSize: 0.5, gapSize: 0.3,
+      transparent: true, opacity: 0.95 }));
+  l1.computeLineDistances();
+  trajGroup.add(l1);
+  // recorded ball where measured, else geometry line for the shot
+  const rec = [];
+  for (const fr of frames) {
+    if (fr.ball && fr.t >= (kick.frame / fps) - 0.1 && fr.t <= (kick.frame / fps) + 1.2) {
+      rec.push(toWorld([fr.ball[0], fr.ball[1]], fr.ball[2]).clone());
+    }
+  }
+  if (rec.length < 3 && kick.kind === "shot") {
+    const from = ctx.from;
+    for (let s = 0; s <= 1; s += 0.05) {
+      rec.push(toWorld([from[0] + s * (105 - from[0]), from[1] + s * (37.2 - from[1])],
+                       0.11 + s * 0.8).clone());
+    }
+  }
+  if (rec.length >= 2) {
+    trajGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(rec),
+      new THREE.LineBasicMaterial({ color: T.amber, transparent: true, opacity: 0.95 })));
+  }
+}
+
+function lerpFrame(t) {
+  const i = Math.min(Math.max(Math.floor(t * fps), 0), frames.length - 1);
+  return frames[i];
+}
+
+window.__seek = (t) => {
+  const fr = lerpFrame(t);
+  const seen = new Set();
+  for (const p of fr.players) {
+    const g = pieceFor(p);
+    g.visible = true;
+    g.position.set(p.p[0], 0, p.p[1]);
+    const s = Math.hypot(p.v?.[0] || 0, p.v?.[1] || 0);
+    if (s > 0.5) g.setHeading(Math.atan2(p.v[1], p.v[0]));
+    seen.add(p.id);
+  }
+  for (const [id, g] of pieces) if (!seen.has(id)) g.visible = false;
+  if (fr.ball) { ballG.visible = true; ballG.position.copy(toWorld([fr.ball[0], fr.ball[1]], Math.max(fr.ball[2], 0.16))); }
+  else ballG.visible = false;
+  // sphere near a kick
+  let active = null;
+  for (const [ki, k] of win.kicks.entries()) {
+    const kt = k.frame / fps;
+    if (t >= kt - 0.8 && t <= kt + 1.4) active = [ki, k];
+  }
+  if (active) {
+    const [ki, k] = active;
+    const kfr = frames[k.frame];
+    const ctx = ctxFor(k, kfr);
+    if (ctx) {
+      const field = kickField(SPH, ctx);
+      vis.group.visible = true;
+      vis.group.position.set(ctx.from[0], 1.0, ctx.from[1]);
+      const fdir = field.best ? field.best.dir : [1, 0, 0];
+      vis.update(field, { facing: fdir, level: 0.7 });
+      if (trajFor !== ki && field.best) { buildTraj(k, field, ctx); trajFor = ki; }
+      trajGroup.visible = t >= (k.frame / fps) - 0.05;
+    }
+  } else {
+    vis.group.visible = false;
+    trajGroup.visible = false;
+  }
+  // camera: eased dolly following the action into the box
+  const u = Math.min(Math.max((t - 4.0) / 6.0, 0), 1);
+  const e = u * u * (3 - 2 * u);
+  const cx = 62 + e * 28, cz = 76 - e * 18, cy = 26 - e * 15;
+  camera.position.set(cx, cy, cz);
+  const lx = 88 + e * 10, lz = 36;
+  camera.lookAt(new THREE.Vector3(lx, 0.8, lz));
+  renderer.render(scene, camera);
+  return true;
+};
+window.__ready = true;
+</script>
